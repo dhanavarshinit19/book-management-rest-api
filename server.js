@@ -4,7 +4,6 @@ const express = require("express");
 const app = express();
 const PORT = 3000;
 
-// Middleware to read JSON data
 app.use(express.json());
 
 // In-memory book storage
@@ -23,7 +22,22 @@ let books = [
 
 // GET: Retrieve all books
 app.get("/books", (req, res) => {
-    res.status(200).json(books);
+    res.json(books);
+});
+
+// GET: Retrieve a book by ID
+app.get("/books/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const book = books.find(b => b.id === id);
+
+    if (!book) {
+        return res.status(404).json({
+            message: "Book not found"
+        });
+    }
+
+    res.json(book);
 });
 
 // POST: Add a new book
@@ -119,7 +133,7 @@ app.use((req, res) => {
     });
 });
 
-// Start the server
+// Start server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
